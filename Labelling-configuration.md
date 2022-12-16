@@ -51,6 +51,9 @@ Specify input type.
 These values are accepted:
 - `text`: 1 line text. Default input type. Use [&lt;input type="text"&gt;](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/text) for input.
 - `multiline`: multi line text. Use [&lt;textarea&gt;](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea) for input.
+- `select`: select 1 item from list.
+  You have to setup [Input Variation](#input-variation-for-select)
+   Use [&lt;select&gt;](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) for input.
 
 ```php
 <?php
@@ -59,3 +62,24 @@ $teachInfo = array(
     ...
 );
 ```
+
+#### Input Variation for `select`
+
+```php
+<?php
+$teachInfo = array(
+    'input' => 'select',
+    'inputVariation' => array(
+        'Good',
+        'Bad',
+    ),
+    ...
+);
+```
+
+### Disable features
+
+If put disable to following index and disable unused feature:
+- `disablePortal`: Disable Portal
+- `disableView`: Disable View and CSV
+- `disableSources`: Disable source list
